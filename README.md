@@ -55,14 +55,16 @@ asked by Lei Yang and Kim-Chuan Toh · formalized in lean 4 with Mathlib
 
 ### In words
 
-Minimize $`F=P+f`$ over $`Q=\overline{\operatorname{dom}\varphi}`$ where $`P,f`$ are proper closed convex,
+Minimize $`F=P+f`$ over $`Q=\overline{\mathrm{dom}\,\varphi}`$ where $`P,f`$ are proper closed convex,
 $`f`$ is smooth relative to a Legendre kernel $`\varphi`$, and the Bregman proximal
 gradient step $`\min_x P(x)+\langle\nabla f(x_k),x-x_k\rangle+\lambda D_\varphi(x,x_k)`$ is only solved
 inexactly. Yang and Toh's inexact methods certify an approximate solution with
 *two* points: a point $`t_{k+1}`$ carrying a $`\delta_k`$-subgradient of $`P`$, and a
 reported kernel point $`x_{k+1}`$. The *residual*
 
-$$\Delta_k=g_k+\nabla f(x_k)+\lambda\bigl(\nabla\varphi(x_{k+1})-\nabla\varphi(x_k)\bigr),\quad g_k\in\partial_{\delta_k}P(t_{k+1}),$$
+```math
+\Delta_k=g_k+\nabla f(x_k)+\lambda\bigl(\nabla\varphi(x_{k+1})-\nabla\varphi(x_k)\bigr),\quad g_k\in\partial_{\delta_k}P(t_{k+1}),
+```
 
 measures how far the inclusion is from holding exactly. The source's partial
 relative rule demands $`\Delta_k=0`$. The question is whether a rule that
@@ -70,12 +72,27 @@ tolerates $`\Delta_k\ne0`$ keeps the convergence results.
 
 ### Precisely
 
-| Object | Definition |
-| --- | --- |
-| Source rule (ReSC) | $`\Delta_k=0`$ and $`\delta_k/\lambda+D_\varphi(t_{k+1},x_{k+1})\le\sigma D_\varphi(t_{k+1},x_k)`$ |
-| Test studied here, Algorithm 1 (R1) | $`\delta_k/\lambda+D_\varphi(t_{k+1},x_{k+1})+(\lVert t_{k+1}\rVert+R_k)\lVert\Delta_k\rVert/\lambda\le\sigma D_\varphi(t_{k+1},x_k)`$, with $`R_k=\max\{k+1,\lVert t_k\rVert\}`$ |
-| Test studied here, Algorithm 2 (R2) | $`D_\varphi(t_{k+1},z_{k+1})+\theta_k^{1-\gamma}[\delta_k+(\lVert t_{k+1}\rVert+k+1)\lVert\Delta_k\rVert]/\lambda\le\sigma D_\varphi(t_{k+1},z_k)`$ |
-| Parameters | Algorithm 1: $`\lambda>L`$, $`0<\sigma<(\lambda-L)/\lambda`$. Algorithm 2: $`\lambda>0`$, $`\sigma>0`$ with $`\lambda-\tau L-\lambda\sigma\ge0`$ (and $`\sigma=0`$ with $`\Delta_k=0`$ separately) |
+**Source rule (ReSC)**
+
+$`\Delta_k=0`$ and $`\delta_k/\lambda+D_\varphi(t_{k+1},x_{k+1})\le\sigma D_\varphi(t_{k+1},x_k)`$
+
+**Algorithm 1 (R1)**
+
+Set $`R_k=\max\{k+1,\lVert t_k\rVert\}`$.
+
+```math
+\frac{\delta_k}{\lambda}+D_\varphi(t_{k+1},x_{k+1})+\frac{(\lVert t_{k+1}\rVert+R_k)\lVert\Delta_k\rVert}{\lambda}\le\sigma D_\varphi(t_{k+1},x_k)
+```
+
+**Algorithm 2 (R2)**
+
+```math
+D_\varphi(t_{k+1},z_{k+1})+\frac{\theta_k^{1-\gamma}}{\lambda}\Bigl[\delta_k+(\lVert t_{k+1}\rVert+k+1)\lVert\Delta_k\rVert\Bigr]\le\sigma D_\varphi(t_{k+1},z_k)
+```
+
+**Parameters**
+
+Algorithm 1: $`\lambda>L`$, $`0<\sigma<(\lambda-L)/\lambda`$. Algorithm 2: $`\lambda>0`$, $`\sigma>0`$ with $`\lambda-\tau L-\lambda\sigma\ge0`$ (and $`\sigma=0`$ with $`\Delta_k=0`$ separately)
 
 Full definitions and the dictionary to the formal objects: [docs/problem.md](docs/problem.md).
 

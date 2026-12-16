@@ -46,25 +46,42 @@
 
 ### 直观描述
 
-在 $`Q=\overline{\operatorname{dom}\varphi}`$ 上极小化 $`F=P+f`$，其中 $`P,f`$ 为正常闭凸函数，
+在 $`Q=\overline{\mathrm{dom}\,\varphi}`$ 上极小化 $`F=P+f`$，其中 $`P,f`$ 为正常闭凸函数，
 $`f`$ 相对于 Legendre 型核 $`\varphi`$ 光滑，Bregman 近端梯度步
 $`\min_x P(x)+\langle\nabla f(x_k),x-x_k\rangle+\lambda D_\varphi(x,x_k)`$ 只被非精确地求解。
 Yang 与 Toh 的非精确方法用*两个点*来证明近似解：携带 $`P`$ 的 $`\delta_k`$-次梯度的点
 $`t_{k+1}`$，和报告出的核点 $`x_{k+1}`$。*残差*
 
-$$\Delta_k=g_k+\nabla f(x_k)+\lambda\bigl(\nabla\varphi(x_{k+1})-\nabla\varphi(x_k)\bigr),\quad g_k\in\partial_{\delta_k}P(t_{k+1}),$$
+```math
+\Delta_k=g_k+\nabla f(x_k)+\lambda\bigl(\nabla\varphi(x_{k+1})-\nabla\varphi(x_k)\bigr),\quad g_k\in\partial_{\delta_k}P(t_{k+1}),
+```
 
 衡量包含式偏离精确成立的程度。原文的部分相对准则要求 $`\Delta_k=0`$。问题是：
 允许 $`\Delta_k\ne0`$ 的准则能否保持收敛结论。
 
 ### 精确定义
 
-| 对象 | 定义 |
-| --- | --- |
-| 原准则 (ReSC) | $`\Delta_k=0`$ 且 $`\delta_k/\lambda+D_\varphi(t_{k+1},x_{k+1})\le\sigma D_\varphi(t_{k+1},x_k)`$ |
-| 本文研究的准则，算法 1 (R1) | $`\delta_k/\lambda+D_\varphi(t_{k+1},x_{k+1})+(\lVert t_{k+1}\rVert+R_k)\lVert\Delta_k\rVert/\lambda\le\sigma D_\varphi(t_{k+1},x_k)`$，其中 $`R_k=\max\{k+1,\lVert t_k\rVert\}`$ |
-| 本文研究的准则，算法 2 (R2) | $`D_\varphi(t_{k+1},z_{k+1})+\theta_k^{1-\gamma}[\delta_k+(\lVert t_{k+1}\rVert+k+1)\lVert\Delta_k\rVert]/\lambda\le\sigma D_\varphi(t_{k+1},z_k)`$ |
-| 参数 | 算法 1：$`\lambda>L`$，$`0<\sigma<(\lambda-L)/\lambda`$。算法 2：$`\lambda>0`$，$`\sigma>0`$ 且 $`\lambda-\tau L-\lambda\sigma\ge0`$（$`\sigma=0`$、$`\Delta_k=0`$ 另有定理） |
+**原准则 (ReSC)**
+
+$`\Delta_k=0`$ 且 $`\delta_k/\lambda+D_\varphi(t_{k+1},x_{k+1})\le\sigma D_\varphi(t_{k+1},x_k)`$
+
+**算法 1 (R1)**
+
+令 $`R_k=\max\{k+1,\lVert t_k\rVert\}`$。
+
+```math
+\frac{\delta_k}{\lambda}+D_\varphi(t_{k+1},x_{k+1})+\frac{(\lVert t_{k+1}\rVert+R_k)\lVert\Delta_k\rVert}{\lambda}\le\sigma D_\varphi(t_{k+1},x_k)
+```
+
+**算法 2 (R2)**
+
+```math
+D_\varphi(t_{k+1},z_{k+1})+\frac{\theta_k^{1-\gamma}}{\lambda}\Bigl[\delta_k+(\lVert t_{k+1}\rVert+k+1)\lVert\Delta_k\rVert\Bigr]\le\sigma D_\varphi(t_{k+1},z_k)
+```
+
+**参数**
+
+算法 1：$`\lambda>L`$，$`0<\sigma<(\lambda-L)/\lambda`$。算法 2：$`\lambda>0`$，$`\sigma>0`$ 且 $`\lambda-\tau L-\lambda\sigma\ge0`$（$`\sigma=0`$、$`\Delta_k=0`$ 另有定理）
 
 完整定义以及与形式化对象的对照见 [docs/problem.md](docs/problem.md)（英文）。
 
