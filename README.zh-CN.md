@@ -3,7 +3,6 @@
 **Open Problems in Operations Research 目录中的问题 `W4408928070_p0`** ·
 由 Lei Yang 与 Kim-Chuan Toh 提出 · 使用 lean 4 与 Mathlib 形式化
 
-[![Verify](https://github.com/OWNER/bregman-nonzero-residuals/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [English](README.md)
 
 | 链接 | 指向 |
@@ -15,16 +14,16 @@
 | 相关工作 | [arXiv:2406.04646](https://arxiv.org/abs/2406.04646)（Yang, Hu, Toh：带两类相对停止准则的非精确 Bregman 近端 DC 算法）· [arXiv:2611.22361](https://arxiv.org/abs/2611.22361)（Fan, Tang, Yang：带绝对与相对停止准则的复合多目标非精确近端梯度法） |
 | 本仓库中的论文 | [paper/paper.pdf](paper/paper.pdf) |
 
-> **原问题。** 在分析“部分相对停止准则”时，作者要求包含式中的误差项 $\Delta_k$ 为零，并写道：
-> *"it would be interesting to explore whether the requirement $\Delta_k=0$ can be removed
+> **原问题。** 在分析“部分相对停止准则”时，作者要求包含式中的误差项 $`\Delta_k`$ 为零，并写道：
+> *"it would be interesting to explore whether the requirement $`\Delta_k=0`$ can be removed
 > in our methods, which we will leave for future research."*
-> —— Yang 与 Toh，第 3 节，第 5 版第 9 页（问题目录的记录把该要求转写为 $\lVert\Delta_k\rVert=0$）
+> —— Yang 与 Toh，第 3 节，第 5 版第 9 页（问题目录的记录把该要求转写为 $`\lVert\Delta_k\rVert=0`$）
 
 | | 本仓库证明的答案 | lean 定理 |
 | --- | --- | --- |
-| 算法 1（非精确 Bregman 近端梯度法）的相对准则能否允许非零残差而仍保持目标值收敛？ | **能：对带残差惩罚项的修改后准则 (R1)，且 $\sigma>0$** | [`main_algorithm1_convergence_and_nonzero_steps`](BregmanResidual/Results.lean) |
-| 算法 2（惯性变体）呢？ | **能：对修改后准则 (R2)，$\sigma>0$** | [`main_algorithm2_convergence_and_nonzero_steps`](BregmanResidual/Results.lean) |
-| 算法 1 的两个序列是否仍收敛？ | **在 B1 至 B4、$t_k$ 有界、最优值可达时成立** | [`main_algorithm1_two_sequences_converge`](BregmanResidual/Results.lean) |
+| 算法 1（非精确 Bregman 近端梯度法）的相对准则能否允许非零残差而仍保持目标值收敛？ | **能：对带残差惩罚项的修改后准则 (R1)，且 $`\sigma>0`$** | [`main_algorithm1_convergence_and_nonzero_steps`](BregmanResidual/Results.lean) |
+| 算法 2（惯性变体）呢？ | **能：对修改后准则 (R2)，$`\sigma>0`$** | [`main_algorithm2_convergence_and_nonzero_steps`](BregmanResidual/Results.lean) |
+| 算法 1 的两个序列是否仍收敛？ | **在 B1 至 B4、$`t_k`$ 有界、最优值可达时成立** | [`main_algorithm1_two_sequences_converge`](BregmanResidual/Results.lean) |
 | 非零残差的证书是否真的会被接受？ | **是：只要精确子问题的极小点不同于基点，每一步都存在** | 前两个定理的第二个合取项 |
 
 > [!IMPORTANT]
@@ -37,8 +36,8 @@
 >   也没有人类专家审查过形式化的陈述。
 > - **准则是修改过的。**(R1) 与 (R2) 在原准则上加了一个带增长半径的残差惩罚项。残差为零时它们恰好就是原准则。
 >   定理并不说明“原准则允许任意非零残差且不加惩罚”仍然成立。
-> - **算法 1 只处理 $\sigma>0$。**（$\sigma=0$ 时新准则迫使残差为零。）
->   字面的 $\sigma=0$、零残差准则只对算法 2 形式化。
+> - **算法 1 只处理 $`\sigma>0`$。**（$`\sigma=0`$ 时新准则迫使残差为零。）
+>   字面的 $`\sigma=0`$、零残差准则只对算法 2 形式化。
 > - **候选点是存在性陈述。**我们证明被接受的非零残差证书*存在*；
 >   不涉及内层求解器如何找到它们，也不涉及代价。
 > - **不主张优先权。**没有做文献优先权检查；已有允许非零误差项的相关工作（见上）。
@@ -47,25 +46,25 @@
 
 ### 直观描述
 
-在 $Q=\overline{\operatorname{dom}\varphi}$ 上极小化 $F=P+f$，其中 $P,f$ 为正常闭凸函数，
-$f$ 相对于 Legendre 型核 $\varphi$ 光滑，Bregman 近端梯度步
-$\min_x P(x)+\langle\nabla f(x_k),x-x_k\rangle+\lambda D_\varphi(x,x_k)$ 只被非精确地求解。
-Yang 与 Toh 的非精确方法用*两个点*来证明近似解：携带 $P$ 的 $\delta_k$-次梯度的点
-$t_{k+1}$，和报告出的核点 $x_{k+1}$。*残差*
+在 $`Q=\overline{\operatorname{dom}\varphi}`$ 上极小化 $`F=P+f`$，其中 $`P,f`$ 为正常闭凸函数，
+$`f`$ 相对于 Legendre 型核 $`\varphi`$ 光滑，Bregman 近端梯度步
+$`\min_x P(x)+\langle\nabla f(x_k),x-x_k\rangle+\lambda D_\varphi(x,x_k)`$ 只被非精确地求解。
+Yang 与 Toh 的非精确方法用*两个点*来证明近似解：携带 $`P`$ 的 $`\delta_k`$-次梯度的点
+$`t_{k+1}`$，和报告出的核点 $`x_{k+1}`$。*残差*
 
 $$\Delta_k=g_k+\nabla f(x_k)+\lambda\bigl(\nabla\varphi(x_{k+1})-\nabla\varphi(x_k)\bigr),\quad g_k\in\partial_{\delta_k}P(t_{k+1}),$$
 
-衡量包含式偏离精确成立的程度。原文的部分相对准则要求 $\Delta_k=0$。问题是：
-允许 $\Delta_k\ne0$ 的准则能否保持收敛结论。
+衡量包含式偏离精确成立的程度。原文的部分相对准则要求 $`\Delta_k=0`$。问题是：
+允许 $`\Delta_k\ne0`$ 的准则能否保持收敛结论。
 
 ### 精确定义
 
 | 对象 | 定义 |
 | --- | --- |
-| 原准则 (ReSC) | $\Delta_k=0$ 且 $\delta_k/\lambda+D_\varphi(t_{k+1},x_{k+1})\le\sigma D_\varphi(t_{k+1},x_k)$ |
-| 本文研究的准则，算法 1 (R1) | $\delta_k/\lambda+D_\varphi(t_{k+1},x_{k+1})+(\lVert t_{k+1}\rVert+R_k)\lVert\Delta_k\rVert/\lambda\le\sigma D_\varphi(t_{k+1},x_k)$，其中 $R_k=\max\{k+1,\lVert t_k\rVert\}$ |
-| 本文研究的准则，算法 2 (R2) | $D_\varphi(t_{k+1},z_{k+1})+\theta_k^{1-\gamma}[\delta_k+(\lVert t_{k+1}\rVert+k+1)\lVert\Delta_k\rVert]/\lambda\le\sigma D_\varphi(t_{k+1},z_k)$ |
-| 参数 | 算法 1：$\lambda>L$，$0<\sigma<(\lambda-L)/\lambda$。算法 2：$\lambda>0$，$\sigma>0$ 且 $\lambda-\tau L-\lambda\sigma\ge0$（$\sigma=0$、$\Delta_k=0$ 另有定理） |
+| 原准则 (ReSC) | $`\Delta_k=0`$ 且 $`\delta_k/\lambda+D_\varphi(t_{k+1},x_{k+1})\le\sigma D_\varphi(t_{k+1},x_k)`$ |
+| 本文研究的准则，算法 1 (R1) | $`\delta_k/\lambda+D_\varphi(t_{k+1},x_{k+1})+(\lVert t_{k+1}\rVert+R_k)\lVert\Delta_k\rVert/\lambda\le\sigma D_\varphi(t_{k+1},x_k)`$，其中 $`R_k=\max\{k+1,\lVert t_k\rVert\}`$ |
+| 本文研究的准则，算法 2 (R2) | $`D_\varphi(t_{k+1},z_{k+1})+\theta_k^{1-\gamma}[\delta_k+(\lVert t_{k+1}\rVert+k+1)\lVert\Delta_k\rVert]/\lambda\le\sigma D_\varphi(t_{k+1},z_k)`$ |
+| 参数 | 算法 1：$`\lambda>L`$，$`0<\sigma<(\lambda-L)/\lambda`$。算法 2：$`\lambda>0`$，$`\sigma>0`$ 且 $`\lambda-\tau L-\lambda\sigma\ge0`$（$`\sigma=0`$、$`\Delta_k=0`$ 另有定理） |
 
 完整定义以及与形式化对象的对照见 [docs/problem.md](docs/problem.md)（英文）。
 
@@ -75,7 +74,7 @@ $$\Delta_k=g_k+\nabla f(x_k)+\lambda\bigl(\nabla\varphi(x_{k+1})-\nabla\varphi(x
 以及数 GB 的磁盘空间。
 
 ```sh
-git clone <this repository> bregman-nonzero-residuals
+git clone https://github.com/riderdecade/bregman-nonzero-residuals.git bregman-nonzero-residuals
 cd bregman-nonzero-residuals
 scripts/verify.sh
 ```
@@ -107,7 +106,7 @@ lean 检查证明；它无法检查陈述是否说了你以为它说的内容。
 | [`FullRelativeSourceA1A5Package.lean`](BregmanResidual/FullRelativeSourceA1A5Package.lean) | A2 至 A4（`SourceProblemA1A4`）、算法 1 沿运行轨迹的 A5 |
 | [`FullRelativeSourceAlgorithm2Package.lean`](BregmanResidual/FullRelativeSourceAlgorithm2Package.lean) | 算法 2 沿运行轨迹的 A5 |
 | [`FullRelativeInertialStep.lean`](BregmanResidual/FullRelativeInertialStep.lean) | 假设 C（`RestrictedInertialSmoothnessOn`） |
-| [`FullRelativeAssumptionABridge.lean`](BregmanResidual/FullRelativeAssumptionABridge.lean) | $\delta$-次梯度、受限相对光滑性（定义 2.1） |
+| [`FullRelativeAssumptionABridge.lean`](BregmanResidual/FullRelativeAssumptionABridge.lean) | $`\delta`$-次梯度、受限相对光滑性（定义 2.1） |
 | [`FullRelativeBTransfer.lean`](BregmanResidual/FullRelativeBTransfer.lean) | B3 与 B4 |
 | [`FullRelativeGeometry.lean`](BregmanResidual/FullRelativeGeometry.lean) | Bregman 距离 |
 
@@ -121,12 +120,12 @@ lean 检查证明；它无法检查陈述是否说了你以为它说的内容。
 | --- | --- |
 | `main_algorithm1_convergence_and_nonzero_steps` | 算法 1，准则 (R1)：三种原文情形下目标值收敛；每步存在非零候选 |
 | `main_algorithm2_convergence_and_nonzero_steps` | 算法 2，准则 (R2)：目标值收敛；每步存在非零候选 |
-| `main_algorithm1_two_sequences_converge` | 算法 1：在 B1 至 B4 下 $x_k$ 与 $t_k$ 收敛到同一最优点 |
-| `main_algorithm2_zero_relative_convergence` | 算法 2，原准则 $\sigma=0$、$\Delta_k=0$ |
+| `main_algorithm1_two_sequences_converge` | 算法 1：在 B1 至 B4 下 $`x_k`$ 与 $`t_k`$ 收敛到同一最优点 |
+| `main_algorithm2_zero_relative_convergence` | 算法 2，原准则 $`\sigma=0`$、$`\Delta_k=0`$ |
 | `main_algorithm1_zero_residual_retained` | 被原准则接受的证书也通过 (R1) |
 | `main_algorithm2_zero_residual_retained` | 被原准则接受的证书也通过 (R2) |
-| `main_algorithm1_averaged_attained_rate` | 算法 1：最优值可达时平均点 $O(1/n)$ 速率 |
-| `main_algorithm2_attained_rate` | 算法 2：最优值可达时 $O((k+1)^{-\gamma})$ 速率 |
+| `main_algorithm1_averaged_attained_rate` | 算法 1：最优值可达时平均点 $`O(1/n)`$ 速率 |
+| `main_algorithm2_attained_rate` | 算法 2：最优值可达时 $`O((k+1)^{-\gamma})`$ 速率 |
 
 其余底层定理（命名空间 `FullRelative`，包括末次迭代速率、聚点最优性、A5 唯一性、
 非零候选的内插构造、零残差保留）的完整列表见英文 [README.md](README.md)。
@@ -137,16 +136,16 @@ lean 检查证明；它无法检查陈述是否说了你以为它说的内容。
 
 | | Yang 与 Toh，第 3 节 | 本仓库 |
 | --- | --- | --- |
-| 设定 | 有限维欧氏空间，满足 A1 的核 $\varphi$，$P,f$ 正常闭凸，A2 至 A5，$X$ 上的受限相对光滑性 | 相同，写成扩展实值（`EReal`）形式，A5 沿运行轨迹要求 |
+| 设定 | 有限维欧氏空间，满足 A1 的核 $`\varphi`$，$`P,f`$ 正常闭凸，A2 至 A5，$`X`$ 上的受限相对光滑性 | 相同，写成扩展实值（`EReal`）形式，A5 沿运行轨迹要求 |
 | 算法 | iBPGM（算法 1）、惯性变体（算法 2）、绝对与部分相对准则 | 算法 1 与算法 2，使用相对准则 (R1)、(R2) |
 | 残差 | 相对准则中为零 | 允许非零，以增长半径在左端计入惩罚 |
-| 结论 | 目标值收敛、速率、序列收敛（定理 3.2、3.3、4.2） | 在相同假设下对 (R1)、(R2) 得到同样结论；算法 1 仅 $\sigma>0$ |
+| 结论 | 目标值收敛、速率、序列收敛（定理 3.2、3.3、4.2） | 在相同假设下对 (R1)、(R2) 得到同样结论；算法 1 仅 $`\sigma>0`$ |
 
 ## 尚未建立的内容
 
 - 形式化假设与原文一致（没有逐行对照）。
 - 专家对定义和证明的审查。
-- $\sigma=0$ 的算法 1。
+- $`\sigma=0`$ 的算法 1。
 - 不带惩罚项、允许任意非零残差的原准则是否收敛。
 - 任何关于内层求解器、计算代价或实际效率的陈述。允许的残差随迭代次数增长而收紧，
   所以实际效率取决于求解器。
