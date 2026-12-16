@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Nonzero residuals in two-point inexact Bregman proximal gradient methods: a lean 4 formalization (W4408928070_p0)"
+type: software
+authors:
+  - name: "Nobody"
+repository-code: "https://github.com/OWNER/bregman-nonzero-residuals"
+license: Apache-2.0
+keywords:
+  - Bregman proximal gradient
+  - inexact stopping criteria
+  - relative error
+  - convex optimization
+  - lean 4
