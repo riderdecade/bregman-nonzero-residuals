@@ -4,7 +4,7 @@ This note describes the mathematical argument and shows where each step lives in
 the library. Notation is that of [problem.md](problem.md): $t_{k+1}$ carries the
 subgradient certificate, $x_{k+1}$ (resp. $z_{k+1}$) is the reported kernel point,
 $\Delta_k$ is the inclusion residual, $D=D_\varphi$, $F=P+f$ and
-$F_*=\inf_QF$. File names below refer to `BregmanResidual/FullRelative*.lean`; the
+$F_{\ast}=\inf_QF$. File names below refer to `BregmanResidual/FullRelative*.lean`; the
 prefix `FullRelative` is dropped.
 
 ## 1. The idea
@@ -16,7 +16,7 @@ The tests (R1) and (R2) charge it against the left-hand side with a factor
 $\|t_{k+1}\|+R_k$, where $R_k\to\infty$. For a *fixed* comparator $w$ the factor
 dominates $\|t_{k+1}-w\|$ from some index $m(w)$ on, so from there on the source
 inequality holds. Because the convergence statements are limits, and the
-comparators $w$ can be chosen with $F(w)$ arbitrarily close to $F_*$, a finite
+comparators $w$ can be chosen with $F(w)$ arbitrarily close to $F_{\ast}$, a finite
 prefix per comparator is harmless.
 
 ## 2. One step (Algorithm 1)
@@ -48,17 +48,17 @@ Sum the one-step inequality over a tail $k\ge m$ (`twoPoint_tail_telescope`,
 `twoPoint_tail_comparator_bound` in `Telescoping`). All summands are
 nonnegative, so after dividing by $n$ the Cesaro means of the objective gap and
 of $D(t_{k+1},x_k)$ are at most $\lambda D(w,x_m)/n+e(w)$ with
-$e(w)=F(w)-F_*$. Letting $n\to\infty$ and then $F(w)\downarrow F_*$ gives vanishing
+$e(w)=F(w)-F_{\ast}$. Letting $n\to\infty$ and then $F(w)\downarrow F_{\ast}$ gives vanishing
 Cesaro means (`finite_average_vanishes_of_eventual_tail` in `Cesaro`). By
 convexity this gives convergence at the averaged output (`Averaged`).
 
 The last iterate needs one of three extra conditions.
 
-1. **An attained optimum $w_*$.** Take $w=w_*$ so that $e(w_*)=0$. The gaps and
+1. **An attained optimum $w_{\ast}$.** Take $w=w_{\ast}$ so that $e(w_{\ast})=0$. The gaps and
    $D(t_{k+1},x_k)$ are summable (`OptimumValues`, `TailSummable`), giving
    last-iterate convergence and the averaged rate $O(1/n)$ (`AverageRate`).
 2. **$\sigma\le(\lambda-L)/(2\lambda)$.** Use $w=t_k$, admissible because
-   $R_k\ge\|t_k\|$. Then $A_k=F(t_k)-F_*+\lambda D(t_k,x_k)$ is nonincreasing
+   $R_k\ge\|t_k\|$. Then $A_k=F(t_k)-F_{\ast}+\lambda D(t_k,x_k)$ is nonincreasing
    (`algorithm1_energy_step_of_descent` in `LastIterate`), and a nonincreasing
    nonnegative sequence with vanishing Cesaro mean tends to zero
    (`antitone_nonneg_of_average_zero`). With an attained optimum $A_k$ is
@@ -99,7 +99,7 @@ $$E_{k+1}(w)\le E_k(w)+h_{k+1}\,e(w)$$
 (`InertialEnergy`, `InertialRecurrence`). Iterating and using that the
 cumulative defect is $O((k+1)^\gamma)$ (`MomentumGrowth`, `MomentumUniform`) yields
 $\limsup F(x_{k+1})\le F(w)+C\,e(w)$ with $C$ independent of $w$ (`InertialTail`,
-`InertialLimit`), hence $F(x_k)\to F_*$. At an attained optimum $e(w_*)=0$ and the
+`InertialLimit`), hence $F(x_k)\to F_{\ast}$. At an attained optimum $e(w_{\ast})=0$ and the
 rate $O((k+1)^{-\gamma})$ follows (`InertialRate`); bounded runs have only
 optimal cluster points (`InertialCluster`). The invariance of the feasible set
 under the updates is in `Algorithm2Invariant` (`algorithm2_source_x_feasible`), and
@@ -118,7 +118,7 @@ are proved for real-valued representatives on the finite domains
   $\|w\|$ (`Domain`, `SourceAlgorithm1`);
 * attained optima are transported between the two models (`ERealOptimum`);
 * the statements about objective values, rates and clusters are re-proved with
-  the extended-real objective and $F_*=\inf_Q(P+f)$ (`ERealAlgorithm1*`,
+  the extended-real objective and $F_{\ast}=\inf_Q(P+f)$ (`ERealAlgorithm1*`,
   `ERealAlgorithm2*`, `ERealSmallSigmaRate`, `ERealCluster`).
 
 ## 7. Nonzero residuals exist
