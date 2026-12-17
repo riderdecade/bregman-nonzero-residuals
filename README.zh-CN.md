@@ -93,7 +93,7 @@ D_\varphi(t_{k+1},z_{k+1})+\frac{\theta_k^{1-\gamma}}{\lambda}\Bigl[\delta_k+(\l
 ```sh
 git clone https://github.com/riderdecade/bregman-nonzero-residuals.git bregman-nonzero-residuals
 cd bregman-nonzero-residuals
-scripts/verify.sh
+bash scripts/verify.sh
 ```
 
 脚本会下载预编译的 Mathlib，然后

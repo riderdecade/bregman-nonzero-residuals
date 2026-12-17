@@ -104,7 +104,7 @@ version automatically), `git`, `bash`, and several GB of free disk space.
 ```sh
 git clone https://github.com/riderdecade/bregman-nonzero-residuals.git bregman-nonzero-residuals
 cd bregman-nonzero-residuals
-scripts/verify.sh
+bash scripts/verify.sh
 ```
 
 The script downloads prebuilt Mathlib, then
